@@ -1,15 +1,15 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Payday Replay</title><meta name="description" content="Replay a SOL-funded operating expense across historical windows, including execution costs."><link rel="icon" href="data:,"><link href="style.css" rel="stylesheet"></head><body><main><header><div class="brand"><i aria-hidden="true">◒</i>Payday Replay</div><div class="tools"><span id="when" role="status"></span><button id="refresh">Refresh data</button><button id="method">Method</button></div></header><div class="intro"><div class="kicker">OPERATIONS &nbsp; / &nbsp; HISTORICAL STRESS TEST</div><h1>Would payroll have cleared?</h1><p>Replay a SOL reserve against a fixed dollar bill. Compare three sale schedules on the same dates.</p></div>
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1"><title>Payday Replay</title><meta name="description" content="Replay a SOL-funded operating expense across historical windows, including execution costs."><link rel="icon" href="data:,"><link href="style.css" rel="stylesheet"></head><body><main><header><div class="brand"><i aria-hidden="true"><svg viewBox="0 0 36 36" fill="none" stroke="white" stroke-width="2.5"><path d="M8 9h20v20H8zM8 15h20M13 6v6M23 6v6M13 21l4 4 6-7"/></svg></i>Payday Replay</div><div class="tools"><span id="when" role="status"></span><button id="refresh">Refresh data</button><button id="method">Method</button></div></header><div class="intro"><div class="kicker">Solana treasury simulator</div><h1>Would payroll have cleared?</h1><p>Pick a bill, then test what happens if SOL drops after your first day.</p></div>
 <div class="column"><aside class="panel">
-<h2>Set the bill</h2><label>Reserve in SOL<input id="balance" type="number" min="0.01" max="1000000" step=".01" value="75"></label>
-<label>Bill in USD<input id="usd" type="number" min="1" max="100000000" value="4800"></label>
+<h2>Payroll details</h2><label>Reserve in SOL<input id="balance" type="number" min="0.01" max="1000000" step=".01" value="75"></label>
+<label>Bill in USD<input id="usd" type="number" min="1" max="100000000" step=".01" value="4800"></label>
 <label>Time to pay<select id="days"><option value="3">3 days</option><option value="7" selected>7 days</option><option value="14">14 days</option></select></label>
 <div class="pair"><label>Fee · bp<input id="fee" type="number" min="0" max="1000" value="30"></label><label>Slippage · bp<input id="slide" type="number" min="0" max="2000" value="20"></label></div>
 <label>Fixed cost per sale · USD<input id="fixed" type="number" min="0" max="1000" step=".01" value="0.05"></label>
 <p class="note">1 bp = 0.01%. Costs are assumptions. No orders are placed.</p><button id="reset">Reset</button></aside>
 <section id="book"><div id="error" role="status"></div><div id="results">
-<div id="summary"></div>
+<section id="shock"><div class="row"><label for="drop">Price drop after day one</label><output id="size" for="drop">0%</output></div><input type="range" id="drop" min="0" max="50" step="1" value="0"><div class="row"><button data-cut="0">Historical</button><button data-cut="10">−10%</button><button data-cut="25">−25%</button><button data-cut="50">−50%</button></div><p id="impact" aria-live="polite"></p></section><div id="summary"></div>
 <div class="panel"><div class="row"><div><h2 id="chartName"></h2><p id="context" class="note"></p></div><button id="drill" class="primary">Inspect worst gap</button></div>
-<div id="curve"></div>
+<div id="curve"></div><div id="buffer"></div>
 <div class="row"><small id="from"></small><small>Bill due date · UTC</small><small id="to"></small></div>
 <input aria-label="Due date index" type="range" id="date" min="0"><div id="evidence"></div></div></div></section></div>
 <div class="row bottom"><span class="note">Historical scenarios only. A pool close is an indicative mark, not a guaranteed fill. No trading advice.</span><button id="csv">Export all sales</button></div>

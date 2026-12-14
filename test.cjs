@@ -13,3 +13,11 @@ assert(replay(flat,{...input,fee:0,slide:0,fixed:0})[0].every(r=>r.net===7500));
 assert(replay(flat,{...input,balance:9000})[0].every(r=>!r.valid&&!r.ok));
 assert(replay(flat.map(r=>[r[0],120,...r.slice(2)]),input)[0].every(r=>!r.valid));
 console.log('Passed historical counts, size conservation, fee attribution, timing, flat prices and risk holds.');
+
+const stress=replay(flat,{...input,fee:0,slide:0,fixed:0,drop:25})[0];
+assert.equal(stress[0].net,7500);
+assert.equal(stress[2].net,5625);
+assert(Math.abs(stress[1].net-7500*(1+6*.75)/7)<1e-8);
+assert.equal(stress[2].fills[0].observedClose,100);
+assert.equal(stress[2].fills[0].close,75);
+console.log('Verified historical and hypothetical fills.');

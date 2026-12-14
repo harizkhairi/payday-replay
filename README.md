@@ -8,6 +8,10 @@ For a team that holds SOL but pays bills in dollars, a rising or falling chart d
 
 The default 75 SOL reserve, $4,800 bill and seven-day horizon produce 28 overlapping scenarios. Immediate sale covered 25, equal daily slices 22 and due-date sale 18 on the bundled history. Choose **Inspect worst gap** and audit each sale. Increase the reserve to 5,000 SOL to see size checks hold questionable fills. Edit costs, change the horizon or export all rows to CSV.
 
+## Stress a future sale
+
+Set the price drop to 25%. The first sale keeps its actual price. Every fill from hour 24 through the deadline uses 75% of the observed CoinGecko and Orca prices. USD turnover and the assumed costs stay fixed. The size check uses the stressed gross proceeds. Choose Historical to remove the scenario. Exports retain both the observed and hypothetical prices. The worst gap calculation excludes held windows. This is a sensitivity test, with no forecast or trade execution.
+
 ## How CoinGecko API is used
 
 For each fill, SOL size times CoinGecko’s USD price gives the cross-market benchmark. It is also the reference for the 100 bp consistency check. The tool attributes the difference between that benchmark and net proceeds to venue gap and assumed transaction costs.
